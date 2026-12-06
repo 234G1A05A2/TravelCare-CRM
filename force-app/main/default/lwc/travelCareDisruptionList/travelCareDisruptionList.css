@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+lightning-card {
+    display: block;
+}
+
+.slds-text-color_error {
+    font-weight: 600;
+}
+
+lightning-datatable {
+    width: 100%;
+}

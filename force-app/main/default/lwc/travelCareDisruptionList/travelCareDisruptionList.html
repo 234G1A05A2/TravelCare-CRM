@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="TravelCare Recent Disruptions"
+                    icon-name="standard:case">
+
+        <div class="slds-p-around_medium">
+            <lightning-button
+    label="Refresh"
+    icon-name="utility:refresh"
+    onclick={handleRefresh}
+    class="slds-m-bottom_small">
+</lightning-button>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load disruption records.
+                </p>
+            </template>
+
+            <template if:true={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={disruptions}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:true={showEmptyMessage}>
+                <p>No disruption records found.</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

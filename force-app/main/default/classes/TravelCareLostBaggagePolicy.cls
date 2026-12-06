@@ -1,15 +1,27 @@
 public class TravelCareLostBaggagePolicy
     extends TravelCareBaseRecoveryPolicy {
 
-    public override Decimal calculateRecoveryAmount(
-        Decimal baseAmount
+    public TravelCareLostBaggagePolicy(
+        TravelCare_Recovery_Policy__mdt policy
     ) {
-        Decimal amount = 1500;
+        super(policy);
+    }
+
+    public Decimal calculateRecoveryAmount(Decimal baseAmount) {
+
+        if (baseAmount == null || baseAmount <= 0) {
+            return 0;
+        }
+
+        Decimal amount =
+            policy.Fixed_Recovery_Amount__c == null
+            ? 0
+            : policy.Fixed_Recovery_Amount__c;
 
         return applyMaximumLimit(amount);
     }
 
-    public override String getPolicyName() {
+    public String getPolicyName() {
         return 'Lost Baggage Recovery';
     }
 }

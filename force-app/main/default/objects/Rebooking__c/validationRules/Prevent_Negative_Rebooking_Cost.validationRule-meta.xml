@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Negative_Rebooking_Cost</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT($Permission.Bypass_TravelCare_Validations),
+    Additional_Cost__c &lt; 0
+)</errorConditionFormula>
+    <errorDisplayField>Additional_Cost__c</errorDisplayField>
+    <errorMessage>Additional Cost cannot be negative</errorMessage>
+</ValidationRule>

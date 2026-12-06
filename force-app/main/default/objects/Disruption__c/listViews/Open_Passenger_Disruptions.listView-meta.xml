@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Passenger_Disruptions</fullName>
+    <columns>NAME</columns>
+    <columns>Disruption_Type__c</columns>
+    <columns>Booking__c</columns>
+    <columns>Severity__c</columns>
+    <columns>Disruption_Status__c</columns>
+    <columns>Disruption_Date__c</columns>
+    <columns>Description__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Disruption_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Resolved</value>
+    </filters>
+    <filters>
+        <field>Disruption_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>Open Passenger Disruptions</label>
+</ListView>

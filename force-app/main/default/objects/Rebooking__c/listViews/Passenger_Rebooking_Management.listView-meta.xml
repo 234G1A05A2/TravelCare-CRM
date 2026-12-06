@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Passenger_Rebooking_Management</fullName>
+    <columns>NAME</columns>
+    <columns>New_Airline__c</columns>
+    <columns>New_Flight_Number__c</columns>
+    <columns>New_Departure_Airport__c</columns>
+    <columns>New_Arrival_Airport__c</columns>
+    <columns>New_Departure_Time__c</columns>
+    <columns>Rebooking_Status__c</columns>
+    <columns>Additional_Cost__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Rebooking_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Completed</value>
+    </filters>
+    <filters>
+        <field>Rebooking_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Cancelled</value>
+    </filters>
+    <label>Passenger Rebooking Management</label>
+</ListView>

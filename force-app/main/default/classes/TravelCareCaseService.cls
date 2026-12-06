@@ -109,8 +109,17 @@ public with sharing class TravelCareCaseService {
         }
 
         // Step 6: Insert Cases
-        if (!casesToInsert.isEmpty()) {
-            insert casesToInsert;
-        }
+        // Step 6: Insert Cases
+if (!casesToInsert.isEmpty()) {
+    try {
+        insert casesToInsert;
+    } catch (DmlException e) {
+        System.debug(
+            LoggingLevel.ERROR,
+            'TravelCare Case Creation Failed: ' + e.getMessage()
+        );
+        throw e;
+    }
+}
     }
 }

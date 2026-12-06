@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <block>
+        <blockInfo>
+            <blockId>B0</blockId>
+            <joinTable>Rebooking__c</joinTable>
+        </blockInfo>
+        <columns>
+            <field>Rebooking__c$Name</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$New_Airline__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$New_Flight_Number__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$New_Departure_Airport__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$New_Arrival_Airport__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$New_Departure_Time__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$Rebooking_Status__c</field>
+        </columns>
+        <columns>
+            <aggregateTypes>Sum</aggregateTypes>
+            <field>Rebooking__c$Additional_Cost__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$Agent_Notes__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$Disruption__c</field>
+        </columns>
+        <columns>
+            <field>Rebooking__c$CreatedDate</field>
+        </columns>
+        <format>Tabular</format>
+        <name>TravelCare Rebooking Report block 1</name>
+        <params>
+            <name>co</name>
+            <value>1</value>
+        </params>
+        <reportType>TravelCare_Rebooking_Report__c</reportType>
+        <scope>organization</scope>
+        <showGrandTotal>true</showGrandTotal>
+        <showSubTotals>true</showSubTotals>
+        <timeFrameFilter>
+            <dateColumn>Rebooking__c$CreatedDate</dateColumn>
+            <interval>INTERVAL_CURRENT</interval>
+        </timeFrameFilter>
+    </block>
+    <blockInfo>
+        <blockId xsi:nil="true"/>
+        <joinTable>Rebooking__c</joinTable>
+    </blockInfo>
+    <description>Tracks alternative flight proposals and rebooking outcomes</description>
+    <format>MultiBlock</format>
+    <name>TravelCare Rebooking Activity</name>
+    <reportType>TravelCare_Rebooking_Report__c</reportType>
+    <showDetails>true</showDetails>
+</Report>
